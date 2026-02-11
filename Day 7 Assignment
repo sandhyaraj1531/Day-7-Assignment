@@ -1,0 +1,46 @@
+For the above requirement, design Boundary Value Analysis and Equivalence Partition cases
+1.Equivalence Partitioning (EP):
+
+Valid Partitions:
+
+|Partition|  Input                        Example|                        	|Expected Result|
+-------------------------------------------------------------------------------------------------------
+| P1      |  Valid password	          |   Passw0rd                          |   Accept      |
+| P2      |  Valid with special chars	|  Abc#123!                           |   Accept      |
+| P3      |  Minimum boundary	        |   Abc123 (6 chars)	                |   Accept      |
+| P4      |  Maximum boundary	        |   Abc123XyZ98(12 chars)	            |   Accept      |
+
+Invalid Partitions:
+
+|Partition   |	Input                      |Example                 	      |   Expected Result|
+-------------------------------------------------------------------------------------------------------
+| N1         |  Below Min Length           |	Ab12 (4 chars)	              |    Reject        |
+| N2         |  Above Max Length           |	Abc123XyZ98Za (13 chars) 	    |    Reject        |
+| N3         |  Contains only spaces       |  “ ”                        	  |    Reject        |
+| N4         |  Blank Input	               |  “”	                          |    Reject        |
+| N5         |  Spaces inside              |  Abc 123                       |    Reject        |
+
+
+
+2.Boundary Value Analysis (BVA):
+ 
+Length-Based BVA (Assuming Min=6, Max=12)
+
+|Test Case             |            	        Input Value                  |           Expected Result
+---------------------------------------------------------------------------------------------------------------
+|TC_001	               |               5 characters (“Ab123”)	             |              Reject
+|TC_002	               |               6 characters (“Abc123”)	           |              Accept
+|TC_003	               |               7 characters (“Abc1234”)	           |              Accept
+|TC_004	               |               11 characters (“Abc123Def45”)       |             	Accept
+|TC_005	               |               12 characters (“Abc123Def456”)	     |              Accept
+|TC_006                |               13 characters (“Abc123Def4567”)	   |              Reject
+
+
+Negative Edge Cases:
+
+Special Case	           |             Input        |                Expected Result
+----------------------------------------------------------------------------------------------------------------
+Special symbols allowed              	“P@ss#1”	                     Accept if allowed
+Only special characters	              “!@#$%^”	                Reject if rule requires digit/letter
+Unicode or emojis	                    “Abc🙂123”	                        Reject
+Only numbers	                        “123456”	                     Accept (if allowed)
